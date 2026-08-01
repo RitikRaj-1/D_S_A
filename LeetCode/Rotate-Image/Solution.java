@@ -2,7 +2,7 @@
 2    public void rotate(int[][] matrix) {
 3        int n = matrix.length;
 4        for (int i = 0; i < n; i++) {
-5            for (int j = i; j < n; j++) {
+5            for (int j = i+1; j < n; j++) {
 6                swap(matrix, i, j);
 7            }
 8        }
