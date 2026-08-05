@@ -6,11 +6,9 @@
 6        for (int i: nums) {
 7            int val = map.getOrDefault(i, 0) + 1;
 8            map.put(i, val);
-9            if (val > maxfreq) {
-10                maxEl = i;
-11                maxfreq = val;
-12            }
-13        }
-14        return maxEl;
-15    }
-16}
+9            maxEl = val > maxfreq ? i : maxEl;
+10            maxfreq = val > maxfreq ? val : maxfreq;
+11        }
+12        return maxEl;
+13    }
+14}
