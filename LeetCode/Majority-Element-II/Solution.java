@@ -30,15 +30,12 @@
 30            else if (i == candidate2)
 31                count2++;
 32        }
-33        System.out.println(limit);
-34        System.out.println(candidate1);
-35        System.out.println(count1);
-36        if (count1 > limit) {
-37            ans.add(candidate1);
+33        if (count1 > limit) {
+34            ans.add(candidate1);
+35        }
+36        if (count2 > limit) {
+37            ans.add(candidate2);
 38        }
-39        if (count2 > limit) {
-40            ans.add(candidate2);
-41        }
-42        return ans;
-43    }
-44}
+39        return ans;
+40    }
+41}
