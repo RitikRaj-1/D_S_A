@@ -15,9 +15,9 @@ class Solution {
         ListNode dummy2 = l2;
         ListNode ans = new ListNode();
         ListNode dummy = ans;
-        while (dummy1 != null && dummy2 != null) {
-            int val1 = dummy1.val;
-            int val2 = dummy2.val;
+        while (dummy1 != null || dummy2 != null) {
+            int val1 = dummy1 != null ? dummy1.val : 0;
+            int val2 = dummy2 != null ? dummy2.val : 0;
             int num = val1 + val2 + carry;
             if (num >= 10) {
                 num = num - 10;
@@ -27,32 +27,8 @@ class Solution {
             }
             ans.next = new ListNode(num);
             ans = ans.next;
-            dummy1 = dummy1.next;
-            dummy2 = dummy2.next;
-        }
-        while(dummy1 != null) {
-            int num = dummy1.val + carry;
-            if (num >= 10) {
-                num = num - 10;
-                carry = 1;
-            } else {
-                carry = 0;
-            }
-            ans.next = new ListNode(num);
-            ans = ans.next;
-            dummy1 = dummy1.next;
-        }
-        while(dummy2 != null) {
-            int num = dummy2.val + carry;
-            if (num >= 10) {
-                num = num - 10;
-                carry = 1;
-            } else {
-                carry = 0;
-            }
-            ans.next = new ListNode(num);
-            ans = ans.next;
-            dummy2 = dummy2.next;
+            if(dummy1 != null) dummy1 = dummy1.next;
+            if(dummy2 != null) dummy2 = dummy2.next;
         }
         if (carry > 0) {
             ans.next = new ListNode(carry);
