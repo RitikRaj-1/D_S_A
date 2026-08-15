@@ -4,7 +4,6 @@ class Solution {
         Arrays.sort(s);
         int i=0;
         int j=0;
-        int n = Math.max(g.length, s.length);
         if(s.length == 0) {
             return 0;
         }
