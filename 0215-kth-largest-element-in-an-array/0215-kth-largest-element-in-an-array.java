@@ -12,7 +12,7 @@ class Solution {
         while (left <= right) {
 
             // Choose middle element as pivot
-            int pivot = nums[left + (right - left) / 2];
+            int pivot = nums[(right + left) / 2];
 
             int i = left;
             int j = right;
