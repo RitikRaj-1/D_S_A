@@ -1,10 +1,8 @@
 class Solution {
     public int[][] floodFill(int[][] image, int sr, int sc, int color) {
-        int m = image.length;
-        int n = image[0].length;
         int startColor = image[sr][sc];
         if(startColor == color) return image;
-        dfs(startColor, color, m, n, sr, sc, image);
+        dfs(startColor, color, image.length, image[0].length, sr, sc, image);
         return image;
     }
     private void dfs(int start, int color, int rows, int cols, int ro, int co, int[][] image) {
