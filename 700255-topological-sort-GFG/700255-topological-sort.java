@@ -2,30 +2,28 @@ class Solution {
     ArrayList<Integer> topoSort(ArrayList<ArrayList<Integer>> adj) {
         // code here
         int n = adj.size();
-        Queue<Integer> q = new LinkedList<>();
-        int[] indeg = new int[n];
+        int[] vis = new int[n];
+        Stack<Integer> st = new Stack<>();
         for(int i=0; i<n; i++) {
-            for(int j: adj.get(i)) {
-                indeg[j]++;
+            if(vis[i] == 0) {
+                dfs(i, vis, adj, st);
             }
         }
-        
-        for(int i=0; i<n; i++) {
-            if(indeg[i] == 0) q.offer(i);
+        ArrayList<Integer> topo = new ArrayList<>();
+        while(!st.isEmpty()) {
+            topo.add(st.pop());
         }
-        
-        ArrayList<Integer> ans = new ArrayList<>();
-        while(!q.isEmpty()) {
-            int node = q.poll();
-            ans.add(node);
-            for(int i: adj.get(node)) {
-                indeg[i]--;
-                if(indeg[i] == 0) {
-                    q.add(i);
-                }
+        return topo;
+    }
+    private void dfs(int node, int[] vis, ArrayList<ArrayList<Integer>> adj, Stack<Integer> st) {
+        vis[node] = 1;
+        for(int i: adj.get(node)) {
+            if(vis[i] == 0) {
+                dfs(i, vis, adj, st);
             }
         }
-        return ans;
+        st.push(node);
+        return;
     }
 }
 
