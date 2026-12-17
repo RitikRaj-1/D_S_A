@@ -9,7 +9,7 @@ class Solution {
             if(st.isEmpty()) {
                 st.push(el);
             } else {
-                if(st.peek() < el) {
+                if(st.peek() <= el) {
                     list.add(st.pop());
                     st.push(el);
                 }
